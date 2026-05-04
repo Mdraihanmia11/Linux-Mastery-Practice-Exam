@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Mastery Exam — 160 Questions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Mulish:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #faf7f2;
+  --surface2: #ede8de;
+  --border: #d4cfc4;
+  --ink: #1a1612;
+  --ink2: #5a5248;
+  --accent: #c84b2f;
+  --accent2: #2b6cb0;
+  --green: #276749;
+  --red: #c84b2f;
+  --yellow: #b7791f;
+  --tag: #7b3e19;
+  --mono: 'Fira Code', monospace;
+  --display: 'Syne', sans-serif;
+  --body: 'Mulish', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────────────────── */
+header {
+  width: 100%;
+  background: var(--ink);
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--bg);
+  letter-spacing: -.5px;
+}
+.logo em { color: var(--accent); font-style: normal; }
+.hstats { display: flex; gap: 20px; }
+.hstat { text-align: center; }
+.hstat .v {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  display: block;
+  line-height: 1;
+}
+.hstat .l { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-top: 2px; }
+.v.vc { color: #4ade80; }
+.v.vw { color: #f87171; }
+.v.vr { color: #60a5fa; }
+
+/* ── PROGRESS ────────────────────────────────────────────────────────────── */
+.prog-track { width: 100%; height: 4px; background: #2a2520; position: sticky; top: 49px; z-index: 99; }
+.prog-fill { height: 100%; background: var(--accent); transition: width .4s ease; }
+
+/* ── MAIN ────────────────────────────────────────────────────────────────── */
+main { width: 100%; max-width: 860px; padding: 36px 20px 100px; }
+
+/* ── START SCREEN ────────────────────────────────────────────────────────── */
+.start { text-align: center; padding: 40px 10px; }
+.start-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.start h1 {
+  font-family: var(--display);
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -2px;
+}
+.start h1 span { color: var(--accent); }
+.start .sub { color: var(--ink2); font-size: 15px; margin-bottom: 40px; font-weight: 300; }
+
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 40px;
+  text-align: left;
+}
+.mod-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.mod-card .mn {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.mod-card .mt { font-family: var(--display); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.mod-card .mq { font-size: 11px; color: var(--ink2); margin-top: 4px; }
+
+.btn-begin {
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 16px 48px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .5px;
+  transition: background .2s;
+}
+.btn-begin:hover { background: var(--accent); }
+
+/* ── QUIZ VIEW ───────────────────────────────────────────────────────────── */
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.q-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink2);
+}
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  letter-spacing: .5px;
+}
+.tag.sim { background: var(--yellow); color: #fff; }
+.tag.multi { background: var(--accent2); color: #fff; }
+
+.q-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.q-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+.q-text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  padding-left: 16px;
+}
+.multi-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent2);
+  margin-bottom: 14px;
+  padding-left: 16px;
+}
+
+/* ── OPTIONS ────────────────────────────────────────────────────────────── */
+.opts { display: flex; flex-direction: column; gap: 10px; padding-left: 16px; }
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: all .15s;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--body);
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface2);
+}
+.opt.sel { border-color: var(--accent2); background: #ebf4ff; }
+.opt.ok  { border-color: var(--green) !important; background: #f0fff4 !important; }
+.opt.no  { border-color: var(--red) !important; background: #fff5f5 !important; }
+.opt.hint{ border-color: var(--green) !important; background: #f0fff4 !important; }
+.opt:disabled { cursor: default; }
+.opt-ltr {
+  min-width: 26px; height: 26px;
+  border-radius: 5px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  flex-shrink: 0; margin-top: 1px;
+}
+.opt.ok .opt-ltr  { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.no .opt-ltr  { background: var(--red); color: #fff; border-color: var(--red); }
+.opt.hint .opt-ltr { background: var(--green); color: #fff; border-color: var(--green); }
+
+/* ── SIM INPUT ──────────────────────────────────────────────────────────── */
+.sim-area { padding-left: 16px; }
+.sim-in {
+  width: 100%; max-width: 420px;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s;
+}
+.sim-in:focus { border-color: var(--ink); }
+.sim-in.ok  { border-color: var(--green); background: #f0fff4; }
+.sim-in.no  { border-color: var(--red);   background: #fff5f5; }
+
+/* ── FEEDBACK ───────────────────────────────────────────────────────────── */
+.fb {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+  margin-left: 16px;
+}
+.fb.show { display: block; }
+.fb.ok  { background: #f0fff4; border: 1.5px solid #9ae6b4; }
+.fb.no  { background: #fff5f5; border: 1.5px solid #feb2b2; }
+.fb-lbl { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 1px; margin-bottom: 5px; }
+.fb.ok .fb-lbl { color: var(--green); }
+.fb.no .fb-lbl { color: var(--red); }
+
+/* ── ACTIONS ────────────────────────────────────────────────────────────── */
+.actions {
+  display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px;
+}
+.btn-sub, .btn-nxt, .btn-skp {
+  border-radius: 7px;
+  padding: 11px 26px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--display);
+  transition: all .15s;
+  border: none;
+}
+.btn-sub { background: var(--ink); color: var(--bg); }
+.btn-sub:hover:not(:disabled) { background: var(--accent); }
+.btn-sub:disabled { opacity: .35; cursor: default; }
+.btn-nxt { background: var(--accent); color: #fff; }
+.btn-nxt:hover { opacity: .85; }
+.btn-skp { background: transparent; border: 2px solid var(--border); color: var(--ink2); }
+.btn-skp:hover { border-color: var(--ink2); }
+
+/* ── BOTTOM NAV ─────────────────────────────────────────────────────────── */
+.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--ink);
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  z-index: 100;
+}
+.bprev, .bnext2 {
+  background: #2a2520;
+  border: 1px solid #444;
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--body);
+  transition: background .15s;
+}
+.bprev:hover, .bnext2:hover { background: var(--accent); border-color: var(--accent); }
+.bind {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #888;
+  min-width: 110px;
+  text-align: center;
+}
+
+/* ── RESULT SCREEN ──────────────────────────────────────────────────────── */
+.result {
+  text-align: center;
+  padding: 50px 20px;
+}
+.score-wrap {
+  position: relative;
+  width: 200px; height: 200px;
+  margin: 0 auto 30px;
+}
+.score-wrap svg { transform: rotate(-90deg); }
+.score-inner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+}
+.score-pct {
+  font-family: var(--display);
+  font-size: 42px;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+.score-lbl { font-size: 11px; color: var(--ink2); letter-spacing: 1px; font-family: var(--mono); }
+.result h2 { font-family: var(--display); font-size: 30px; font-weight: 800; margin-bottom: 6px; }
+.result p { color: var(--ink2); margin-bottom: 32px; }
+.rgrid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 32px;
+}
+.rcard {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.rcard .rv { font-family: var(--display); font-size: 36px; font-weight: 800; display: block; }
+.rcard .rl { font-size: 12px; color: var(--ink2); margin-top: 3px; letter-spacing: .5px; }
+
+/* ── MOD BREAKDOWN ──────────────────────────────────────────────────────── */
+.breakdown { margin-bottom: 32px; text-align: left; }
+.breakdown h3 { font-family: var(--display); font-size: 16px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+.mod-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; font-size: 13px;
+}
+.mod-row .mn2 { min-width: 80px; font-family: var(--mono); font-size: 11px; color: var(--ink2); }
+.mod-row .bar-bg { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.mod-row .bar-fg { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.mod-row .bpct { min-width: 36px; font-family: var(--mono); font-size: 12px; text-align: right; }
+
+.hidden { display: none !important; }
+code {
+  font-family: var(--mono);
+  background: var(--surface2);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 13px;
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Linux<em>.</em>Mastery</div>
+  <div class="hstats">
+    <div class="hstat"><span class="v vc" id="h-c">0</span><span class="l">Correct</span></div>
+    <div class="hstat"><span class="v vw" id="h-w">0</span><span class="l">Wrong</span></div>
+    <div class="hstat"><span class="v vr" id="h-r">160</span><span class="l">Left</span></div>
+  </div>
+</header>
+<div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+
+<main id="main">
+
+<!-- START SCREEN -->
+<div class="start" id="start-screen">
+  <div class="start-eyebrow">Complete Course Review</div>
+  <h1>Linux <span>Mastery</span><br>Practice Exam</h1>
+  <p class="sub">160 questions · 8 modules · Instant feedback with explanations</p>
+  <div class="mod-grid">
+    <div class="mod-card"><div class="mn">MODULE 1</div><div class="mt">Linux Fundamentals</div><div class="mq">15 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 2</div><div class="mt">Lab Setup & VMs</div><div class="mq">12 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 3</div><div class="mt">File System</div><div class="mq">20 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 4</div><div class="mt">Permissions & Text Processing</div><div class="mq">25 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 5</div><div class="mt">Users, Processes & System</div><div class="mq">25 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 6</div><div class="mt">Shell Scripting</div><div class="mq">18 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 7</div><div class="mt">Networking & Services</div><div class="mq">28 questions</div></div>
+    <div class="mod-card"><div class="mn">MODULE 8</div><div class="mt">Boot, Storage & Advanced</div><div class="mq">17 questions</div></div>
+  </div>
+  <button class="btn-begin" onclick="startQuiz()">▶&nbsp; Begin Exam</button>
+</div>
+
+<!-- QUIZ VIEW -->
+<div id="qview" class="hidden">
+  <div class="q-header">
+    <div class="q-num" id="q-num">Question 1 of 160</div>
+    <div class="tags">
+      <span class="tag" id="q-mod">Module 1</span>
+      <span class="tag multi hidden" id="q-multi">MULTI-SELECT</span>
+      <span class="tag sim hidden" id="q-sim">TYPE ANSWER</span>
+    </div>
+  </div>
+  <div class="q-card">
+    <div class="q-text" id="q-text"></div>
+    <div class="multi-note hidden" id="q-mnote"></div>
+    <div class="opts" id="q-opts"></div>
+    <div class="sim-area hidden" id="q-sim-area">
+      <input class="sim-in" id="sim-in" type="text" placeholder="Type your answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div class="fb" id="q-fb">
+      <div class="fb-lbl" id="fb-lbl"></div>
+      <div id="fb-body"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn-skp" id="btn-skp" onclick="skip()">Skip</button>
+    <button class="btn-sub" id="btn-sub" onclick="submit()" disabled>Submit Answer</button>
+    <button class="btn-nxt hidden" id="btn-nxt" onclick="next()">Next →</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="result hidden">
+  <div class="score-wrap">
+    <svg width="200" height="200" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#ede8de" stroke-width="14"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#c84b2f" stroke-width="14"
+        stroke-linecap="round" id="sarc" stroke-dasharray="553" stroke-dashoffset="553"/>
+    </svg>
+    <div class="score-inner">
+      <span class="score-pct" id="rpct">0%</span>
+      <span class="score-lbl">SCORE</span>
+    </div>
+  </div>
+  <h2 id="rverdict">Results</h2>
+  <p id="rsub"></p>
+  <div class="rgrid">
+    <div class="rcard"><span class="rv" style="color:var(--green)" id="rc">0</span><span class="rl">Correct</span></div>
+    <div class="rcard"><span class="rv" style="color:var(--red)" id="rw">0</span><span class="rl">Wrong</span></div>
+    <div class="rcard"><span class="rv" style="color:var(--yellow)" id="rs">0</span><span class="rl">Skipped</span></div>
+  </div>
+  <div class="breakdown" id="breakdown">
+    <h3>Performance by Module</h3>
+    <div id="mod-bars"></div>
+  </div>
+  <button class="btn-begin" onclick="reset()">↺ &nbsp;Retake Exam</button>
+</div>
+
+</main>
+
+<div class="bnav hidden" id="bnav">
+  <button class="bprev" onclick="prev()">← Prev</button>
+  <div class="bind" id="bind">1 / 160</div>
+  <button class="bnext2" onclick="next()">Next →</button>
+</div>
+
+<script>
+const Q = [
+// ══ MODULE 1 — LINUX FUNDAMENTALS (15) ══════════════════════════════════════
+{m:"Module 1",t:"What is the primary role of an Operating System?",
+ o:["A. To provide internet access","B. To manage hardware resources and provide services to applications","C. To run only Linux programs","D. To replace the CPU"],
+ c:["B"],ex:"An OS manages hardware (CPU, memory, storage, devices) and provides a layer of services that applications use. Without an OS, each application would have to handle all hardware interactions directly."},
+
+{m:"Module 1",t:"Linux was originally created by:",
+ o:["A. Bill Gates","B. Dennis Ritchie","C. Linus Torvalds","D. Richard Stallman"],
+ c:["C"],ex:"Linus Torvalds created the Linux kernel in 1991 as a free, open-source alternative to MINIX. Richard Stallman founded the GNU project, which provides the tools used alongside the kernel."},
+
+{m:"Module 1",t:"Linux is best described as:",
+ o:["A. A complete operating system","B. Just an application","C. An open-source kernel","D. A Windows replacement only"],
+ c:["C"],ex:"Technically, Linux refers to the kernel. The full OS is GNU/Linux — the kernel plus GNU tools and other software. But 'Linux' is commonly used to mean the complete OS."},
+
+{m:"Module 1",t:"Which of the following are Linux distributions (flavors)? (Choose THREE)",
+ o:["A. Ubuntu","B. macOS","C. CentOS","D. Fedora","E. Android"],
+ c:["A","C","D"],multi:true,ex:"Ubuntu, CentOS, and Fedora are Linux distributions. macOS is Unix-based (Darwin kernel) but not Linux. Android uses the Linux kernel but is typically not called a Linux distro."},
+
+{m:"Module 1",t:"What does the GNU in GNU/Linux stand for?",
+ o:["A. General Network Utilities","B. GNU's Not Unix","C. Global Networking Unit","D. General Node Utility"],
+ c:["B"],ex:"GNU is a recursive acronym standing for GNU's Not Unix. The GNU project was started by Richard Stallman to create a free Unix-compatible OS."},
+
+{m:"Module 1",t:"Which statement about Linux vs Windows is TRUE?",
+ o:["A. Linux is always paid software","B. Linux requires a GUI to operate","C. Linux is open-source and mostly free","D. Linux cannot run on servers"],
+ c:["C"],ex:"Linux is open-source, and most distributions are free. It runs excellently on servers — in fact, the majority of web servers, supercomputers, and cloud infrastructure runs Linux."},
+
+{m:"Module 1",t:"Which of the following is a Unix-based operating system?",
+ o:["A. Windows 10","B. macOS","C. MS-DOS","D. Android"],
+ c:["B"],ex:"macOS is based on Darwin, which is derived from BSD Unix. Windows is not Unix-based. Android uses the Linux kernel but is not traditionally considered Unix."},
+
+{m:"Module 1",t:"Who are typical users of Linux? (Choose TWO)",
+ o:["A. System Administrators","B. Only game developers","C. DevOps / Cloud Engineers","D. Only desktop users"],
+ c:["A","C"],multi:true,ex:"Linux is heavily used by system administrators, DevOps/cloud engineers, developers, security professionals, and researchers. It dominates server, cloud, and embedded environments."},
+
+{m:"Module 1",t:"Which Linux distribution is known for being enterprise-grade and community-supported, closely tracking Red Hat?",
+ o:["A. Ubuntu","B. Arch Linux","C. CentOS","D. Kali Linux"],
+ c:["C"],ex:"CentOS was designed to be a free, community-supported, binary-compatible rebuild of Red Hat Enterprise Linux (RHEL). CentOS Stream is now the upstream for RHEL."},
+
+{m:"Module 1",t:"What is the Linux kernel version command?",
+ o:["A. kernel --version","B. uname -r","C. version -k","D. linux-info"],
+ c:["B"],ex:"uname -r prints the current kernel release version. uname -a prints all system information including kernel version, hostname, and architecture."},
+
+{m:"Module 1",t:"Which feature makes Linux different from proprietary operating systems?",
+ o:["A. It can only run on Intel CPUs","B. Its source code is publicly available and modifiable","C. It requires monthly license fees","D. It cannot connect to networks"],
+ c:["B"],ex:"Linux is open-source, meaning anyone can view, modify, and distribute its source code under the GNU GPL license. This is the key difference from proprietary systems like Windows."},
+
+{m:"Module 1",t:"Which Linux distribution uses .deb package format?",
+ o:["A. CentOS","B. Fedora","C. Ubuntu","D. openSUSE"],
+ c:["C"],ex:"Ubuntu (and Debian-based distros) use .deb packages managed by dpkg/apt. Red Hat-based distros (CentOS, Fedora) use .rpm packages managed by rpm/yum/dnf."},
+
+{m:"Module 1",t:"The Linux kernel was first released in which year?",
+ o:["A. 1984","B. 1991","C. 1995","D. 2000"],
+ c:["B"],ex:"Linus Torvalds announced the Linux kernel on August 25, 1991, in a post to the comp.os.minix newsgroup. Version 0.01 was released in September 1991."},
+
+{m:"Module 1",t:"Which is NOT a characteristic of Linux?",
+ o:["A. Multi-user","B. Multi-tasking","C. Open source","D. Requires GUI to function"],
+ c:["D"],ex:"Linux is multi-user, multi-tasking, and open-source. It does not require a GUI — it can be run entirely from the command line, which is how most servers operate."},
+
+{m:"Module 1",t:"Android is based on which kernel?",
+ o:["A. Windows NT","B. Darwin","C. Linux","D. FreeBSD"],
+ c:["C"],ex:"Android is built on a modified version of the Linux kernel. However, it uses a different set of userland tools and libraries compared to traditional Linux distributions."},
+
+// ══ MODULE 2 — LAB SETUP & VMs (12) ═════════════════════════════════════════
+{m:"Module 2",t:"What is VirtualBox?",
+ o:["A. A cloud storage service","B. A type-2 hypervisor for running VMs","C. A Linux file manager","D. A network simulator"],
+ c:["B"],ex:"Oracle VirtualBox is a free, open-source type-2 hypervisor (hosted on an OS). It runs virtual machines on top of the host OS, unlike type-1 hypervisors which run directly on hardware."},
+
+{m:"Module 2",t:"What is a snapshot in a virtual machine?",
+ o:["A. A screenshot of the VM desktop","B. A saved state of the VM at a point in time that can be restored","C. A backup of the host OS","D. A copy of the VM's network settings"],
+ c:["B"],ex:"A VM snapshot captures the entire state (RAM, disk, settings) at a specific moment. You can revert to it if something goes wrong, making snapshots invaluable for testing."},
+
+{m:"Module 2",t:"CentOS Stream differs from classic CentOS in that:",
+ o:["A. It is a paid product","B. It is a rolling release that is upstream of RHEL","C. It only supports ARM processors","D. It doesn't support packages"],
+ c:["B"],ex:"CentOS Stream is a continuously-delivered rolling release that sits between Fedora and RHEL in the Red Hat ecosystem. Classic CentOS was a downstream rebuild of RHEL."},
+
+{m:"Module 2",t:"Which keyboard combination is commonly used to switch between VMs or exit the VM window in VirtualBox?",
+ o:["A. Ctrl+Alt+Delete","B. Right Ctrl (Host Key)","C. Alt+F4","D. Ctrl+W"],
+ c:["B"],ex:"In VirtualBox, the right Ctrl key is the default host key. Pressing it releases mouse/keyboard capture from the VM. Right Ctrl + F12 exits full screen."},
+
+{m:"Module 2",t:"What is the minimum recommended RAM for a Linux CentOS VM for learning purposes?",
+ o:["A. 128 MB","B. 512 MB","C. 1024 MB (1 GB)","D. 16 GB"],
+ c:["C"],ex:"For a basic CentOS command-line VM, 1 GB RAM is a practical minimum. Desktop/GUI installations typically need 2 GB or more for comfortable operation."},
+
+{m:"Module 2",t:"Which command is used to connect to a remote Linux server via SSH from the command line?",
+ o:["A. connect user@host","B. ssh user@hostname","C. telnet user@hostname","D. rlogin hostname"],
+ c:["B"],ex:"ssh user@hostname establishes an encrypted SSH connection. For example: ssh root@192.168.1.100. PuTTY provides a Windows GUI for SSH connections."},
+
+{m:"Module 2",t:"What does PuTTY provide?",
+ o:["A. A Linux package manager","B. A Windows SSH/Telnet client for connecting to Linux servers","C. A VM management tool","D. A text editor"],
+ c:["B"],ex:"PuTTY is a free Windows SSH, Telnet, and serial client. It allows Windows users to connect to and manage remote Linux/Unix servers over the network."},
+
+{m:"Module 2",t:"What is the default SSH port?",
+ o:["A. 21","B. 23","C. 22","D. 80"],
+ c:["C"],ex:"SSH uses TCP port 22 by default. FTP uses 21, Telnet uses 23, HTTP uses 80, and HTTPS uses 443. Changing SSH from port 22 is a common security hardening practice."},
+
+{m:"Module 2",t:"Which virtualization software from VMware is free for personal use?",
+ o:["A. VMware ESXi","B. VMware Fusion","C. VMware Workstation Player","D. VMware vSphere"],
+ c:["C"],ex:"VMware Workstation Player (formerly VMware Player) is free for non-commercial use. ESXi and vSphere are enterprise type-1 hypervisors. Fusion is for macOS."},
+
+{m:"Module 2",t:"When installing Linux on a VM, what does 'NAT' network mode mean?",
+ o:["A. The VM gets its own public IP","B. The VM shares the host's IP address for outbound connections","C. The VM has no network access","D. The VM is on a dedicated VLAN"],
+ c:["B"],ex:"NAT (Network Address Translation) lets the VM access the internet through the host's IP. The VM gets a private IP but shares the host's connection. Bridged mode gives the VM its own network identity."},
+
+{m:"Module 2",t:"What does Ctrl+C do in the Linux terminal?",
+ o:["A. Copies selected text","B. Sends SIGINT to terminate the current process","C. Clears the screen","D. Pastes clipboard content"],
+ c:["B"],ex:"Ctrl+C sends the SIGINT (interrupt) signal to the foreground process, which typically causes it to terminate. In Linux terminals, copy/paste is usually done with Ctrl+Shift+C/V."},
+
+{m:"Module 2",t:"What is the purpose of Ctrl+Z in a Linux terminal?",
+ o:["A. Undo last command","B. Exit the shell","C. Suspend the current foreground process","D. Clear the terminal"],
+ c:["C"],ex:"Ctrl+Z sends SIGTSTP to suspend (pause) the foreground process. Use fg to bring it back to foreground, or bg to run it in the background. Use jobs to see suspended jobs."},
+
+// ══ MODULE 3 — FILE SYSTEM (20) ═════════════════════════════════════════════
+{m:"Module 3",t:"What is the top-level directory in the Linux file system called?",
+ o:["A. /home","B. /base","C. / (root)","D. /top"],
+ c:["C"],ex:"The root directory / is the top of the Linux filesystem hierarchy. All other directories and files branch from here. Do not confuse with /root, which is root user's home directory."},
+
+{m:"Module 3",t:"Which directory contains user home directories?",
+ o:["A. /root","B. /home","C. /usr","D. /var"],
+ c:["B"],ex:"/home contains subdirectories for each regular user (e.g., /home/john). The root user's home is /root. /usr contains user programs and data."},
+
+{m:"Module 3",t:"What does the command 'pwd' display?",
+ o:["A. Password","B. Print Working Directory — the current directory path","C. Previous working directory","D. User's home directory"],
+ c:["B"],ex:"pwd (Print Working Directory) outputs the absolute path of the directory you are currently in, e.g., /home/username/documents."},
+
+{m:"Module 3",t:"Which command lists files including hidden files?",
+ o:["A. ls -l","B. ls -a","C. ls -h","D. ls -r"],
+ c:["B"],ex:"ls -a shows all files including hidden ones (files starting with a dot). ls -l gives a long listing. ls -la combines both. Hidden files like .bashrc are important config files."},
+
+{m:"Module 3",t:"How do you navigate to the parent directory?",
+ o:["A. cd ~","B. cd /","C. cd ..","D. cd -"],
+ c:["C"],ex:"cd .. moves up one directory level. cd ~ goes to home directory. cd / goes to root. cd - returns to the previous directory."},
+
+{m:"Module 3",t:"What is an absolute path?",
+ o:["A. A path starting with a dot (./)",
+    "B. A path that begins from the root directory (/)",
+    "C. A shortened alias for a directory",
+    "D. A path relative to the current directory"],
+ c:["B"],ex:"An absolute path starts from the root / and provides the full location: /home/john/documents/file.txt. A relative path starts from the current directory: documents/file.txt."},
+
+{m:"Module 3",t:"Which command creates a new directory?",
+ o:["A. touch dirname","B. newdir dirname","C. mkdir dirname","D. create dirname"],
+ c:["C"],ex:"mkdir (make directory) creates a new directory. mkdir -p creates nested directories including all parent directories in one command: mkdir -p /opt/app/config."},
+
+{m:"Module 3",t:"Which command creates an empty file?",
+ o:["A. create filename","B. new filename","C. touch filename","D. mkfile filename"],
+ c:["C"],ex:"touch creates an empty file if it doesn't exist, or updates the modification timestamp if it does. It's commonly used to quickly create placeholder files."},
+
+{m:"Module 3",t:"What does the wildcard * represent in Linux?",
+ o:["A. Exactly one character","B. Zero or more of any characters","C. A digit only","D. A space character"],
+ c:["B"],ex:"* matches zero or more of any characters. For example, ls *.txt lists all .txt files. ls file* lists everything starting with 'file'. Compare with ? which matches exactly one character."},
+
+{m:"Module 3",t:"What does the ? wildcard match?",
+ o:["A. Any number of characters","B. Exactly one single character","C. Numbers only","D. Letters only"],
+ c:["B"],ex:"? matches exactly one character. ls file?.txt matches file1.txt, filea.txt, etc., but not file10.txt or file.txt."},
+
+{m:"Module 3",t:"What is a soft (symbolic) link?",
+ o:["A. A copy of a file","B. A pointer to another file's path (like a shortcut)","C. A file with read-only permissions","D. A compressed file"],
+ c:["B"],ex:"A symbolic link (symlink) is a special file that points to another file or directory by path. Unlike hard links, symlinks can cross filesystems and point to directories. Created with ln -s."},
+
+{m:"Module 3",t:"What is a hard link?",
+ o:["A. A duplicate file with the same inode","B. A file that cannot be deleted","C. A shortcut to a directory","D. A network-mounted file"],
+ c:["A"],ex:"A hard link is an additional directory entry pointing to the same inode (data) as the original file. Both entries are equal — there is no 'original'. Deleting one doesn't affect the other."},
+
+{m:"Module 3",t:"Which command finds a file by name starting from a directory?",
+ o:["A. locate filename","B. search filename","C. find /path -name filename","D. grep filename /"],
+ c:["C"],ex:"find /path -name 'filename' searches recursively from /path. For example: find /home -name '*.conf' finds all .conf files in /home. It searches in real-time."},
+
+{m:"Module 3",t:"How does 'locate' differ from 'find'?",
+ o:["A. locate searches in real-time; find uses a database","B. locate uses a pre-built database and is faster; find searches in real-time","C. They are identical","D. locate can only find directories"],
+ c:["B"],ex:"locate searches a pre-built index database (updated by updatedb), making it much faster. find traverses the live filesystem. locate may return outdated results if the database hasn't been updated."},
+
+{m:"Module 3",t:"Which Linux file type symbol appears in 'ls -l' for a directory?",
+ o:["A. -","B. l","C. d","D. b"],
+ c:["C"],ex:"In ls -l output, the first character shows the type: d=directory, -=regular file, l=symbolic link, b=block device, c=character device, p=pipe, s=socket."},
+
+{m:"Module 3",t:"What does 'cp -r source dest' do?",
+ o:["A. Copies a single file","B. Recursively copies a directory and all its contents","C. Moves a directory","D. Creates a symbolic link"],
+ c:["B"],ex:"cp -r (or --recursive) copies directories along with all their contents including subdirectories. Without -r, cp cannot copy directories."},
+
+{m:"Module 3",t:"What is the purpose of the /etc directory?",
+ o:["A. Stores user home directories","B. Contains system-wide configuration files","C. Stores temporary files","D. Contains kernel modules"],
+ c:["B"],ex:"/etc contains host-specific system configuration files for the OS and applications (e.g., /etc/passwd, /etc/fstab, /etc/ssh/sshd_config). It should not contain binaries."},
+
+{m:"Module 3",t:"Which directory stores log files in Linux?",
+ o:["A. /tmp/logs","B. /etc/logs","C. /var/log","D. /usr/log"],
+ c:["C"],ex:"/var/log contains system and application log files. Key logs include /var/log/messages (general), /var/log/secure (auth), /var/log/syslog (Debian), and /var/log/dmesg (kernel boot)."},
+
+{m:"Module 3",t:"What does the /proc directory contain?",
+ o:["A. User processes home directories","B. A virtual filesystem exposing kernel and process information","C. Log files","D. Configuration files"],
+ c:["B"],ex:"/proc is a virtual filesystem created by the kernel. It exposes real-time information about processes (/proc/PID/), system memory (/proc/meminfo), CPUs (/proc/cpuinfo), etc."},
+
+{m:"Module 3",t:"Which command removes a file in Linux?",
+ o:["A. del file","B. remove file","C. rm file","D. erase file"],
+ c:["C"],ex:"rm removes files. rm -r removes directories recursively. rm -f forces removal without prompts. Be very careful with rm -rf as it permanently deletes without recovery."},
+
+// ══ MODULE 4 — PERMISSIONS & TEXT PROCESSING (25) ═══════════════════════════
+{m:"Module 4",t:"What do the three permission groups in Linux represent?",
+ o:["A. Read, Write, Execute","B. Owner, Group, Others","C. User, Admin, Guest","D. File, Directory, Link"],
+ c:["B"],ex:"Linux file permissions have three groups: owner (user who owns the file), group (members of the file's group), and others (everyone else). Each group gets rwx (read/write/execute) permissions."},
+
+{m:"Module 4",t:"What numeric (octal) value represents rwxr-xr-x?",
+ o:["A. 777","B. 644","C. 755","D. 700"],
+ c:["C"],ex:"rwx=7, r-x=5, r-x=5 → 755. Owner can read/write/execute; group and others can read and execute. This is standard for executable scripts and directories."},
+
+{m:"Module 4",t:"What numeric permission represents rw-r--r--?",
+ o:["A. 755","B. 644","C. 600","D. 777"],
+ c:["B"],ex:"rw-=6, r--=4, r--=4 → 644. This is the typical default for regular files — owner can read and write, everyone else can only read."},
+
+{m:"Module 4",t:"Which command changes file permissions?",
+ o:["A. chown","B. chmod","C. chgrp","D. setperm"],
+ c:["B"],ex:"chmod (change mode) modifies file permissions. It accepts symbolic notation (chmod u+x file) or octal notation (chmod 755 file)."},
+
+{m:"Module 4",t:"Which command changes file ownership?",
+ o:["A. chmod","B. chperm","C. chown","D. chgrp"],
+ c:["C"],ex:"chown changes the owner and optionally the group: chown user:group file. chgrp changes only the group. chown -R applies changes recursively."},
+
+{m:"Module 4",t:"What does the setuid bit do on an executable?",
+ o:["A. Prevents execution by others","B. Makes the file run with the file owner's privileges","C. Allows anyone to delete the file","D. Locks the file from modification"],
+ c:["B"],ex:"The setuid bit causes an executable to run with the permissions of the file owner rather than the executing user. /usr/bin/passwd uses setuid to let regular users update /etc/shadow."},
+
+{m:"Module 4",t:"What is the purpose of the sticky bit on /tmp?",
+ o:["A. Files in /tmp cannot be read by others","B. Only the file owner or root can delete files in the directory, even if others have write access","C. All files become executable","D. Files persist after reboot"],
+ c:["B"],ex:"The sticky bit on a directory (shown as 't' in ls -l) means users can only delete their own files. This is essential for shared directories like /tmp where everyone can write."},
+
+{m:"Module 4",t:"What does ACL stand for and what does it provide?",
+ o:["A. Advanced Command Line — extra shell features","B. Access Control List — fine-grained per-user/group file permissions beyond standard rwx","C. Automatic Config Loader","D. Application Control Layer"],
+ c:["B"],ex:"ACLs extend the standard Unix permission model, allowing specific permissions for multiple users/groups. Use getfacl to view and setfacl to set ACLs: setfacl -m u:john:rw file."},
+
+{m:"Module 4",t:"Which command redirects output and APPENDS it to a file?",
+ o:["A. >","B. |","C. >>","D. <"],
+ c:["C"],ex:">> appends stdout to a file without overwriting existing content. > overwrites. < redirects stdin from a file. | pipes stdout to another command."},
+
+{m:"Module 4",t:"What does '2>&1' mean in a command?",
+ o:["A. Run command twice","B. Redirect file descriptor 2 (stderr) to the same destination as file descriptor 1 (stdout)","C. Send output to two files","D. Multiply output by 1"],
+ c:["B"],ex:"2>&1 redirects stderr (fd 2) to wherever stdout (fd 1) is going. Used with > to capture both: command > logfile 2>&1. In bash, &> does both at once."},
+
+{m:"Module 4",t:"What does the tee command do?",
+ o:["A. Connects two pipes","B. Reads from stdin and writes to both stdout and a file simultaneously","C. Counts lines in output","D. Delays command output"],
+ c:["B"],ex:"tee duplicates output — it writes to both stdout (so you see it) and to a file. Useful in pipelines: command | tee logfile | grep error."},
+
+{m:"Module 4",t:"Which grep option performs a case-insensitive search?",
+ o:["A. grep -v","B. grep -n","C. grep -i","D. grep -c"],
+ c:["C"],ex:"grep -i makes the pattern matching case-insensitive. -v inverts (shows non-matching lines). -n shows line numbers. -r searches recursively. -c counts matching lines."},
+
+{m:"Module 4",t:"What does 'grep -v error logfile' do?",
+ o:["A. Searches for lines containing 'error'","B. Counts lines with 'error'","C. Shows all lines that do NOT contain 'error'","D. Deletes lines with 'error'"],
+ c:["C"],ex:"grep -v (invert match) prints lines that do not match the pattern. grep -v '^#' file.conf filters out comment lines. Useful for cleaning output."},
+
+{m:"Module 4",t:"What is the purpose of the 'cut' command?",
+ o:["A. Deletes characters from files","B. Extracts specific columns or fields from each line of text","C. Splits a file into pieces","D. Encrypts file content"],
+ c:["B"],ex:"cut extracts portions of each line. cut -d: -f1 /etc/passwd extracts the first colon-delimited field (username). -c cuts by character position."},
+
+{m:"Module 4",t:"What does 'awk' primarily do?",
+ o:["A. Archives files","B. A pattern scanning and processing language for structured text","C. Compresses files","D. Manages network connections"],
+ c:["B"],ex:"awk is a powerful text processing language. awk -F: '{print $1}' /etc/passwd prints the first field of each line. It supports conditions, loops, and arithmetic."},
+
+{m:"Module 4",t:"What does 'sort -n' do?",
+ o:["A. Sorts in reverse order","B. Sorts numerically (treats fields as numbers)","C. Sorts by file name","D. Sorts randomly"],
+ c:["B"],ex:"sort -n sorts lines treating values as numbers (so 10 comes after 9). Without -n, sort is lexicographic (10 comes before 9). -r reverses, -k specifies key field."},
+
+{m:"Module 4",t:"Which command removes consecutive duplicate lines from input?",
+ o:["A. sort -u","B. unique","C. uniq","D. dedup"],
+ c:["C"],ex:"uniq removes adjacent duplicate lines. It's typically used after sort: sort file | uniq. sort -u does both sort and unique in one step."},
+
+{m:"Module 4",t:"What does 'wc -l filename' count?",
+ o:["A. Words in the file","B. Characters in the file","C. Lines in the file","D. File size in KB"],
+ c:["C"],ex:"wc -l counts the number of newline characters (lines). wc -w counts words. wc -c counts bytes. wc without options shows lines, words, and bytes."},
+
+{m:"Module 4",t:"Which command compares two files line by line and shows differences?",
+ o:["A. cmp","B. diff","C. compare","D. delta"],
+ c:["B"],ex:"diff shows the differences between two text files line by line, indicating which lines to add/remove/change. cmp compares byte by byte and reports where they first differ."},
+
+{m:"Module 4",t:"Which command creates a compressed archive using gzip?",
+ o:["A. tar -cvzf archive.tar.gz files/","B. tar -xvzf archive.tar.gz","C. gzip files/","D. zip -r archive.zip files/"],
+ c:["A"],ex:"tar -c (create) -v (verbose) -z (gzip compress) -f (file) creates a .tar.gz archive. Use -j for bzip2 (.tar.bz2) or -J for xz (.tar.xz)."},
+
+{m:"Module 4",t:"Which command extracts a .tar.gz archive?",
+ o:["A. tar -cvzf archive.tar.gz","B. tar -xvzf archive.tar.gz","C. gunzip archive.tar.gz","D. tar -tvzf archive.tar.gz"],
+ c:["B"],ex:"tar -x (extract) -v (verbose) -z (gunzip) -f (file). tar -t lists archive contents without extracting. The destination can be set with -C /path."},
+
+{m:"Module 4",t:"What does the 'truncate -s 0 filename' command do?",
+ o:["A. Deletes the file","B. Empties the file content (sets size to 0) while keeping the file","C. Truncates the filename to 8 characters","D. Compresses the file"],
+ c:["B"],ex:"truncate -s 0 sets the file size to zero, effectively emptying it without deleting it. Useful for clearing log files while keeping them open by processes: truncate -s 0 /var/log/app.log."},
+
+{m:"Module 4",t:"Which command splits a file into smaller pieces?",
+ o:["A. cut","B. slice","C. split","D. divide"],
+ c:["C"],ex:"split divides a file into pieces. split -b 10M bigfile parts_ splits into 10 MB pieces named parts_aa, parts_ab, etc. Combine back with: cat parts_* > bigfile."},
+
+{m:"Module 4",t:"Which pipe character combines commands so command2 uses command1's output?",
+ o:["A. >","B. &","C. |","D. ;"],
+ c:["C"],ex:"The pipe | connects stdout of one command to stdin of the next. ls -la | grep '.conf' | wc -l counts .conf files. Semicolons run commands sequentially regardless of success."},
+
+{m:"Module 4",t:"What does 'cat file1 file2 >> combined' do?",
+ o:["A. Overwrites 'combined' with file1 and file2","B. Appends the contents of file1 and file2 to 'combined'","C. Compares file1 and file2","D. Deletes file1 and file2"],
+ c:["B"],ex:"cat concatenates file1 and file2 and >> appends the result to 'combined' (creating it if it doesn't exist, but not overwriting it if it does)."},
+
+// ══ MODULE 5 — USERS, PROCESSES & SYSTEM (25) ═══════════════════════════════
+{m:"Module 5",t:"Which command opens a file in the vi editor?",
+ o:["A. vi filename","B. edit filename","C. open filename","D. nano -v filename"],
+ c:["A"],ex:"vi filename opens (or creates) a file in the vi editor. vi always starts in command mode. Press i to enter insert mode, Esc to return, :wq to save and quit."},
+
+{m:"Module 5",t:"In vi, which command saves the file and quits?",
+ o:["A. :w","B. :q!","C. :wq","D. Ctrl+S"],
+ c:["C"],ex:":wq (write and quit) saves and exits. :w saves without quitting. :q! quits without saving (discards changes). ZZ also saves and quits. :x is similar to :wq."},
+
+{m:"Module 5",t:"What does 'sed -i s/old/new/g file' do?",
+ o:["A. Searches for 'old' and prints matching lines","B. Replaces all occurrences of 'old' with 'new' in-place in the file","C. Deletes lines containing 'old'","D. Adds 'new' after every line"],
+ c:["B"],ex:"sed -i modifies the file in-place. s/old/new/g substitutes all (g=global) occurrences. Without -i, sed outputs to stdout without changing the file."},
+
+{m:"Module 5",t:"Which command adds a new user in Linux?",
+ o:["A. adduser","B. useradd","C. newuser","D. createuser"],
+ c:["B"],ex:"useradd creates a new user account. useradd -m -s /bin/bash username creates with home directory. The interactive adduser script is a friendlier wrapper on Debian-based systems."},
+
+{m:"Module 5",t:"Which command deletes a user and their home directory?",
+ o:["A. userdel username","B. userdel -r username","C. removeuser username","D. deluser -home username"],
+ c:["B"],ex:"userdel -r removes the user account AND their home directory and mail spool. userdel alone removes the account but leaves the home directory."},
+
+{m:"Module 5",t:"Which file stores user account information in Linux?",
+ o:["A. /etc/shadow","B. /etc/group","C. /etc/users","D. /etc/passwd"],
+ c:["D"],ex:"/etc/passwd stores user account info: username, UID, GID, home directory, shell. Passwords are stored (hashed) in /etc/shadow, which is readable only by root."},
+
+{m:"Module 5",t:"What does 'sudo' allow?",
+ o:["A. Switch to a different user permanently","B. Execute a command with elevated (root) privileges","C. Suppress all command output","D. Run commands in the background"],
+ c:["B"],ex:"sudo (superuser do) runs a command with root (or another user's) privileges. It's configured via /etc/sudoers (edit with visudo). Preferable to logging in as root directly."},
+
+{m:"Module 5",t:"Which command shows who is currently logged into the system?",
+ o:["A. users","B. who","C. last","D. All of the above"],
+ c:["D"],ex:"users lists logged-in usernames. who shows users with login time and terminal. last shows login history from /var/log/wtmp. w shows logged-in users and what they're doing."},
+
+{m:"Module 5",t:"What is crontab used for?",
+ o:["A. Managing disk quotas","B. Scheduling recurring tasks at specific times","C. Configuring network interfaces","D. Managing user groups"],
+ c:["B"],ex:"crontab schedules commands to run automatically. crontab -e edits the user's crontab. Format: minute hour day month weekday command. * means 'every'."},
+
+{m:"Module 5",t:"What does the crontab entry '0 2 * * * /backup.sh' mean?",
+ o:["A. Run every 2 minutes","B. Run at 2:00 AM every day","C. Run every hour on the 2nd minute","D. Run twice a day"],
+ c:["B"],ex:"0 2 * * * means: minute=0, hour=2, day=any, month=any, weekday=any → runs at exactly 2:00 AM every day. This is a common pattern for nightly backups."},
+
+{m:"Module 5",t:"Which command schedules a one-time task to run at a specific time?",
+ o:["A. crontab","B. at","C. schedule","D. once"],
+ c:["B"],ex:"at schedules a one-time command: echo '/script.sh' | at 3pm tomorrow. atq lists pending jobs, atrm removes them. Unlike crontab, at jobs run only once."},
+
+{m:"Module 5",t:"What signal does 'kill -9 PID' send?",
+ o:["A. SIGTERM — graceful termination","B. SIGHUP — hang up","C. SIGKILL — forceful, unblockable termination","D. SIGSTOP — pause process"],
+ c:["C"],ex:"SIGKILL (9) cannot be caught or ignored — the kernel forcibly terminates the process immediately. Use it when SIGTERM (15, default kill) doesn't work."},
+
+{m:"Module 5",t:"What command shows running processes with CPU and memory usage in real-time?",
+ o:["A. ps aux","B. jobs","C. top","D. lsof"],
+ c:["C"],ex:"top provides a dynamic, real-time view of running processes sorted by CPU usage. Press M to sort by memory, k to kill a process, q to quit. htop is an enhanced version."},
+
+{m:"Module 5",t:"What does 'nice -n 10 command' do?",
+ o:["A. Runs the command 10 times","B. Starts the command with a niceness value of 10 (lower priority)","C. Waits 10 seconds before running","D. Limits the command to 10% CPU"],
+ c:["B"],ex:"nice sets the scheduling priority (niceness). Range: -20 (highest priority) to 19 (lowest). Regular users can only increase niceness (lower priority). renice changes priority of a running process."},
+
+{m:"Module 5",t:"Which command checks disk space usage on all mounted filesystems?",
+ o:["A. du","B. df -h","C. diskfree","D. lsblk"],
+ c:["B"],ex:"df -h (disk free, human-readable) shows total, used, and available space for each mounted filesystem. du (disk usage) shows space used by specific files/directories."},
+
+{m:"Module 5",t:"Which file/directory should you check for authentication and security logs?",
+ o:["A. /var/log/messages","B. /var/log/secure","C. /var/log/cron","D. /etc/log/auth"],
+ c:["B"],ex:"/var/log/secure (RHEL/CentOS) or /var/log/auth.log (Debian/Ubuntu) records authentication events, sudo usage, SSH logins, and su commands."},
+
+{m:"Module 5",t:"What does the 'systemctl status nginx' command do?",
+ o:["A. Installs nginx","B. Starts nginx","C. Shows the current status, whether running, and recent log entries for nginx","D. Reloads nginx configuration"],
+ c:["C"],ex:"systemctl status service shows whether it's active (running), enabled, and recent journal entries. systemctl start/stop/restart/enable/disable are the other key subcommands."},
+
+{m:"Module 5",t:"Which command shows the last login times for all users?",
+ o:["A. who","B. users","C. lastlog","D. w"],
+ c:["C"],ex:"lastlog reads /var/log/lastlog and shows the last login time for every user account. last shows the full login history. who shows currently logged-in users."},
+
+{m:"Module 5",t:"What does 'passwd username' do when run as root?",
+ o:["A. Displays the user's password","B. Forces the user to change their password on next login","C. Sets or changes the user's password","D. Locks the user account"],
+ c:["C"],ex:"passwd username (as root) sets or changes a user's password. Regular users run passwd (no argument) to change their own password. passwd -l locks, -u unlocks an account."},
+
+{m:"Module 5",t:"What environment variable stores the current user's home directory?",
+ o:["A. PATH","B. USER","C. HOME","D. PWD"],
+ c:["C"],ex:"$HOME stores the current user's home directory path (e.g., /home/john). $USER stores the username. $PWD is the current working directory. $PATH is the command search path."},
+
+{m:"Module 5",t:"Which command displays all environment variables?",
+ o:["A. set","B. env","C. printenv","D. All of the above"],
+ c:["D"],ex:"env, printenv, and set (in shells) all display environment variables. set also shows shell functions and variables. export VAR=value sets and exports a variable to child processes."},
+
+{m:"Module 5",t:"What does the 'screen' command provide?",
+ o:["A. Captures a screenshot","B. Adjusts screen brightness","C. A terminal multiplexer that keeps sessions alive after disconnect","D. Clears the terminal screen"],
+ c:["C"],ex:"screen (and tmux) create persistent terminal sessions. You can detach from them (Ctrl+A, D) and reattach later (screen -r), even after SSH disconnection. Essential for long-running tasks."},
+
+{m:"Module 5",t:"How do you change the system hostname permanently using the modern command?",
+ o:["A. echo newhostname > /etc/hostname","B. hostname newhostname","C. hostnamectl set-hostname newhostname","D. sysctl hostname=newhostname"],
+ c:["C"],ex:"hostnamectl set-hostname changes the hostname persistently by updating /etc/hostname and applying it immediately. The older hostname command only changes it temporarily until reboot."},
+
+{m:"Module 5",t:"Which command provides a 'report' of system information including hardware details like BIOS and memory?",
+ o:["A. uname -a","B. sysinfo","C. dmidecode","D. lshw"],
+ c:["C"],ex:"dmidecode reads DMI/SMBIOS data from the system's BIOS and displays hardware info: manufacturer, model, BIOS version, memory DIMMs, CPU details, etc. Requires root."},
+
+{m:"Module 5",t:"The 'wall' command is used to:",
+ o:["A. Create firewall rules","B. Send a message to all logged-in users","C. Display a disk partition wall","D. Check network bandwidth"],
+ c:["B"],ex:"wall (write all) broadcasts a message to all currently logged-in users' terminals. write username sends a message to a specific user. These are simple inter-user communication tools."},
+
+// ══ MODULE 6 — SHELL SCRIPTING (18) ═════════════════════════════════════════
+{m:"Module 6",t:"What is the 'shebang' line in a shell script?",
+ o:["A. A comment at the end of a script","B. The first line (#!/bin/bash) that specifies which interpreter to use","C. The script's name","D. A required blank line"],
+ c:["B"],ex:"The shebang (#!) on line 1 tells the OS which interpreter to run the script with. #!/bin/bash uses bash. #!/usr/bin/env python3 uses Python. Without it, the shell defaults to /bin/sh."},
+
+{m:"Module 6",t:"What are the different types of shells in Linux? (Choose THREE)",
+ o:["A. bash","B. ksh","C. csh","D. msh","E. zsh"],
+ c:["A","B","E"],multi:true,ex:"bash (Bourne Again SHell), ksh (Korn Shell), zsh (Z Shell), csh (C Shell), and sh (Bourne Shell) are real shells. bash is the most common default on Linux."},
+
+{m:"Module 6",t:"How do you make a shell script executable?",
+ o:["A. bash script.sh","B. chmod +x script.sh","C. execute script.sh","D. run script.sh"],
+ c:["B"],ex:"chmod +x adds execute permission. Then run with ./script.sh. Alternatively, you can always run bash script.sh without execute permission."},
+
+{m:"Module 6",t:"What does '$?' return in a shell script?",
+ o:["A. The script's name","B. The current user's name","C. The exit status of the last command (0=success, non-zero=failure)","D. The number of arguments"],
+ c:["C"],ex:"$? holds the exit status of the most recent command. 0 = success. Any other value = failure. Scripts should check $? after critical commands to handle errors properly."},
+
+{m:"Module 6",t:"What does '$#' represent in a shell script?",
+ o:["A. The process ID of the script","B. The number of positional arguments passed to the script","C. The last argument","D. The script's filename"],
+ c:["B"],ex:"$# is the count of arguments passed. $0=script name, $1=first arg, $2=second, etc. $@=all args as separate words. $*=all args as one word."},
+
+{m:"Module 6",t:"Which if-then syntax is correct in bash?",
+ o:["A. if condition then ... end","B. if [ condition ]; then ... fi","C. if (condition) { ... }","D. if condition: ... endif"],
+ c:["B"],ex:"Bash if syntax: if [ condition ]; then commands; fi. The spaces inside [ ] are required. Use elif for else-if. Double brackets [[ ]] offer extended test features."},
+
+{m:"Module 6",t:"Which shell script construct loops over a list of items?",
+ o:["A. while","B. until","C. for","D. loop"],
+ c:["C"],ex:"for loops iterate over a list: for i in 1 2 3; do echo $i; done. Or C-style: for ((i=0; i<10; i++)). while loops while a condition is true."},
+
+{m:"Module 6",t:"What does the 'do-while' equivalent in bash look like?",
+ o:["A. do { commands } while [ condition ]","B. until false; do commands; done","C: There is no do-while; while loops are used with a : true trick","D. loop { commands } while condition"],
+ c:["C"],ex:"Bash has no built-in do-while, but while : ; do ... ; done (: always returns true) simulates it. Or use until which loops while condition is false. Break out with break."},
+
+{m:"Module 6",t:"What does a 'case' statement provide in shell scripting?",
+ o:["A. Error handling","B. Multi-way branching based on a variable's value, like switch in C","C. A loop construct","D. File pattern matching only"],
+ c:["B"],ex:"case $var in pattern1) cmds;; pattern2) cmds;; *) default;; esac — provides cleaner multi-branch logic than nested if-elif. Patterns support wildcards."},
+
+{m:"Module 6",t:"What is an alias in Linux?",
+ o:["A. A hard link to an executable","B. A shortcut/abbreviation for a command or command sequence","C. An environment variable","D. A type of shell function"],
+ c:["B"],ex:"alias creates shortcuts: alias ll='ls -la'. Add to ~/.bashrc for persistence. unalias removes an alias. type command_name shows if something is an alias."},
+
+{m:"Module 6",t:"Where should you add a permanent alias so it's available in every new bash session?",
+ o:["A. /etc/aliases","B. ~/.bash_profile only","C. ~/.bashrc","D. /etc/profile.d/aliases.sh"],
+ c:["C"],ex:"~/.bashrc is executed for every interactive non-login bash shell. For login shells, ~/.bash_profile is used. /etc/bashrc or /etc/profile.d/ apply system-wide."},
+
+{m:"Module 6",t:"What does 'history' command show?",
+ o:["A. Login history","B. File modification history","C. List of previously executed commands in the current user's history","D. Package installation history"],
+ c:["C"],ex:"history shows numbered list of previously run commands stored in ~/.bash_history. history N shows last N commands. !N reruns command N. !! reruns the last command. Ctrl+R searches history."},
+
+{m:"Module 6",t:"What keyboard shortcut searches command history interactively in bash?",
+ o:["A. Ctrl+F","B. Ctrl+R","C. Ctrl+H","D. Alt+H"],
+ c:["B"],ex:"Ctrl+R activates reverse incremental search through command history. Type characters to narrow the match. Press Ctrl+R again to cycle through older matches. Enter to run the found command."},
+
+{m:"Module 6",t:"What does the Linux kernel do?",
+ o:["A. Provides the GUI desktop","B. Manages hardware resources and provides services to processes","C. Runs user applications directly","D. Stores user data"],
+ c:["B"],ex:"The kernel is the core of Linux — it manages CPU scheduling, memory, device drivers, file systems, and system calls. User applications interact with hardware through the kernel's abstraction layer."},
+
+{m:"Module 6",t:"What is a shell?",
+ o:["A. The hardware interface","B. A command interpreter that accepts user input and executes programs","C. A type of filesystem","D. A network protocol"],
+ c:["B"],ex:"A shell is a user-space program that provides a command-line interface to the OS. It reads commands, expands wildcards/variables, and executes programs. bash, zsh, and ksh are common shells."},
+
+{m:"Module 6",t:"In a script, what does 'exit 0' signify?",
+ o:["A. Error — exit with failure","B. Success — the script completed without errors","C. Pause the script","D. Restart the script"],
+ c:["B"],ex:"exit 0 indicates successful execution (Unix convention: 0=success, non-zero=failure). Other scripts/programs checking $? use this to determine if the script succeeded."},
+
+{m:"Module 6",t:"Which script tests if a file exists before processing it?",
+ o:["A. if exists $file; then","B. if [ -f $file ]; then","C. if file $file; then","D. if test file $file; then"],
+ c:["B"],ex:"[ -f file ] tests if a file exists and is a regular file. [ -d dir ] tests for directory. [ -e path ] tests for existence (any type). [ -r file ] tests if readable."},
+
+{m:"Module 6",t:"What does 'read variable' do in a shell script?",
+ o:["A. Reads the variable's current value","B. Reads a line of input from stdin and stores it in the variable","C. Reads a file into the variable","D. Makes the variable read-only"],
+ c:["B"],ex:"read reads one line from stdin: read -p 'Enter name: ' name stores user input in $name. Used to create interactive scripts. read -s hides input (for passwords)."},
+
+// ══ MODULE 7 — NETWORKING & SERVICES (28) ═══════════════════════════════════
+{m:"Module 7",t:"What does the ping command test?",
+ o:["A. DNS resolution speed","B. Network connectivity to a host using ICMP echo requests","C. Port availability","D. Bandwidth between hosts"],
+ c:["B"],ex:"ping sends ICMP echo request packets to a host and measures round-trip time. It verifies basic IP-level connectivity. ping -c 4 host sends exactly 4 packets."},
+
+{m:"Module 7",t:"Which command shows network interface configuration (IP address, MAC, etc.)?",
+ o:["A. ifconfig or ip addr","B. netconfig","C. ipshow","D. network info"],
+ c:["A"],ex:"ip addr (modern) or ifconfig (legacy) display network interface details. ip addr show eth0 shows a specific interface. ip route shows the routing table."},
+
+{m:"Module 7",t:"What does 'netstat -tuln' display?",
+ o:["A. All active processes","B. TCP/UDP listening ports and their state","C. Network traffic in real-time","D. Firewall rules"],
+ c:["B"],ex:"netstat -t (TCP) -u (UDP) -l (listening) -n (numeric). Shows all ports the system is listening on. The modern replacement is ss -tuln which is faster."},
+
+{m:"Module 7",t:"Which command is used to securely copy files between hosts?",
+ o:["A. ftp","B. scp","C. cp -r","D. mv"],
+ c:["B"],ex:"scp (Secure Copy Protocol) uses SSH to transfer files: scp user@host:/remote/file /local/path. scp -r copies directories. rsync is preferred for larger or incremental transfers."},
+
+{m:"Module 7",t:"What does rsync provide over scp?",
+ o:["A. Faster speed always","B. Incremental/differential transfers — only sends changed files","C. GUI interface","D. Automatic compression always"],
+ c:["B"],ex:"rsync synchronizes files efficiently by only transferring differences. rsync -avz source user@host:/dest syncs with archive mode, verbose, and compression. It also supports --delete."},
+
+{m:"Module 7",t:"Which command downloads a file from a URL in Linux?",
+ o:["A. fetch","B. wget","C. download","D. get"],
+ c:["B"],ex:"wget downloads files: wget https://example.com/file.tar.gz. It supports resuming (-c), recursive downloads (-r), and background mode (-b). curl is an alternative with more protocol support."},
+
+{m:"Module 7",t:"What is the purpose of SSH key-based authentication?",
+ o:["A. Faster SSH connections","B. Passwordless authentication using a cryptographic key pair (more secure than passwords)","C. Encrypts only the username","D. Required for root SSH access"],
+ c:["B"],ex:"SSH key auth uses a key pair: private key (kept secret) and public key (placed on server in ~/.ssh/authorized_keys). Much more secure than passwords and enables automation without storing passwords."},
+
+{m:"Module 7",t:"Which command generates an SSH key pair?",
+ o:["A. ssh-copy-id","B. ssh-keygen","C. openssh-gen","D. keygen-ssh"],
+ c:["B"],ex:"ssh-keygen -t rsa -b 4096 generates a 4096-bit RSA key pair. The private key goes to ~/.ssh/id_rsa and public key to ~/.ssh/id_rsa.pub. ssh-copy-id copies the public key to a remote server."},
+
+{m:"Module 7",t:"Which file controls SSH server configuration?",
+ o:["A. /etc/ssh/ssh_config","B. ~/.ssh/config","C. /etc/ssh/sshd_config","D. /etc/sshd.conf"],
+ c:["C"],ex:"/etc/ssh/sshd_config configures the SSH daemon (server). Key settings: Port, PermitRootLogin, PasswordAuthentication, AllowUsers. Restart sshd after changes: systemctl restart sshd."},
+
+{m:"Module 7",t:"Which command installs packages on CentOS/RHEL using the YUM package manager?",
+ o:["A. apt install package","B. yum install package","C. rpm -i package","D. dnf add package"],
+ c:["B"],ex:"yum install package downloads and installs a package with dependencies. On newer RHEL/CentOS, dnf install package is the modern replacement. rpm -i installs local .rpm files only."},
+
+{m:"Module 7",t:"What is the difference between 'yum update' and 'yum upgrade'?",
+ o:["A. They are identical","B. update updates without removing obsolete packages; upgrade may remove obsolete packages","C. upgrade only does security patches","D. update is for packages; upgrade is for the OS"],
+ c:["B"],ex:"yum update only updates existing packages. yum upgrade can also remove obsolete packages. In practice, on CentOS/RHEL they behave identically. On Debian, apt upgrade vs apt full-upgrade differ."},
+
+{m:"Module 7",t:"What does DNS do?",
+ o:["A. Assigns IP addresses dynamically","B. Translates domain names to IP addresses","C. Routes network packets","D. Encrypts network traffic"],
+ c:["B"],ex:"DNS (Domain Name System) resolves human-readable domain names (google.com) to IP addresses. nslookup domain and dig domain query DNS. /etc/resolv.conf configures DNS servers."},
+
+{m:"Module 7",t:"Which command queries DNS records for a domain?",
+ o:["A. netstat","B. ping","C. nslookup","D. traceroute"],
+ c:["C"],ex:"nslookup domain queries DNS. dig domain provides more detailed output (preferred by admins). Both can query specific DNS servers: dig @8.8.8.8 google.com."},
+
+{m:"Module 7",t:"What is NTP used for?",
+ o:["A. Network Traffic Protocol — routing","B. Network Time Protocol — synchronizing system clocks across the network","C. Network Transfer Protocol — file sharing","D. Network Testing Protocol — diagnostics"],
+ c:["B"],ex:"NTP synchronizes system clocks over the network. Accurate time is critical for logs, certificates, Kerberos auth, and distributed systems. chronyd is the modern NTP implementation on RHEL."},
+
+{m:"Module 7",t:"Which command traces the network path packets take to a destination?",
+ o:["A. route","B. ping -t","C. traceroute","D. netpath"],
+ c:["C"],ex:"traceroute (or tracepath) shows each hop a packet takes from source to destination. Useful for diagnosing where network connectivity fails. Windows equivalent is tracert."},
+
+{m:"Module 7",t:"What protocol does FTP use and why is it considered insecure?",
+ o:["A. TCP port 443; it's secure","B. TCP ports 20/21; it transmits data including credentials in plaintext","C. UDP port 69; limited features","D. TCP port 22; encrypts only data"],
+ c:["B"],ex:"FTP uses TCP port 21 (control) and 20 (data). It sends usernames, passwords, and data in cleartext, making it vulnerable to sniffing. SFTP (over SSH) and FTPS are secure alternatives."},
+
+{m:"Module 7",t:"What does the Apache HTTP server configuration file contain?",
+ o:["A. Network interface settings","B. Web server directives like DocumentRoot, VirtualHosts, port, and modules","C. DNS zone records","D. Firewall rules"],
+ c:["B"],ex:"Apache's main config is /etc/httpd/conf/httpd.conf (RHEL) or /etc/apache2/apache2.conf (Debian). Key settings: DocumentRoot, Listen port, VirtualHost blocks, and LoadModule directives."},
+
+{m:"Module 7",t:"What is a firewall in Linux and which modern tool manages it on RHEL?",
+ o:["A. A network speedup tool; tuned","B. A packet filtering security system; firewalld (with firewall-cmd)","C. An SSH protection tool; fail2ban","D. A content filter; squid"],
+ c:["B"],ex:"firewalld is the default firewall manager on RHEL/CentOS 7+. firewall-cmd --permanent --add-service=http adds HTTP. iptables is the older, lower-level alternative."},
+
+{m:"Module 7",t:"Which command shows active network connections and listening ports (modern replacement for netstat)?",
+ o:["A. lsof -i","B. ss","C. ip sockets","D. socketstat"],
+ c:["B"],ex:"ss (socket statistics) is the modern replacement for netstat. ss -tuln shows TCP/UDP listening sockets. ss -p also shows the process using each socket."},
+
+{m:"Module 7",t:"What is Nginx and how does it differ from Apache?",
+ o:["A. A database server; faster than Apache for write-heavy workloads","B. A web/proxy server; uses asynchronous, event-driven architecture for higher concurrency","C. A mail server; only handles SMTP","D. A DNS server; replaces BIND"],
+ c:["B"],ex:"Nginx is a high-performance web server and reverse proxy. Unlike Apache's process/thread per connection, Nginx uses event-driven, non-blocking I/O, making it excellent for high-concurrency scenarios."},
+
+{m:"Module 7",t:"What is Cockpit?",
+ o:["A. A terminal text editor","B. A web-based Linux system administration interface","C. A container runtime","D. A firewall management CLI"],
+ c:["B"],ex:"Cockpit provides a web UI (typically on port 9090) for managing Linux servers: monitoring, storage, networking, services, and containers. Install: yum install cockpit; systemctl enable --now cockpit.socket."},
+
+{m:"Module 7",t:"What does 'podman' provide?",
+ o:["A. A network monitoring tool","B. A daemonless container engine compatible with Docker images and commands","C. A package manager","D. A backup solution"],
+ c:["B"],ex:"Podman runs containers without a daemon (rootless capable). It's Docker-compatible (alias docker=podman). Red Hat replaced Docker with Podman on RHEL 8+ as the default container tool."},
+
+{m:"Module 7",t:"What is Ansible used for?",
+ o:["A. Monitoring server performance","B. IT automation — configuring systems, deploying apps via YAML playbooks agentlessly","C. Container orchestration","D. Log aggregation"],
+ c:["B"],ex:"Ansible automates configuration management, application deployment, and task automation. It's agentless (uses SSH), uses YAML playbooks, and manages inventory files listing target hosts."},
+
+{m:"Module 7",t:"What is a Kickstart file used for?",
+ o:["A. Speeding up system boot","B. Automating unattended Linux OS installations with predefined settings","C. Restarting failed services","D. Configuring network interfaces"],
+ c:["B"],ex:"Kickstart automates RHEL/CentOS installations. The .ks file defines: partitioning, packages, timezone, users, and post-install scripts. Referenced during boot with inst.ks=URL."},
+
+{m:"Module 7",t:"What does NFS allow?",
+ o:["A. Installing packages from the network","B. Mounting remote filesystems over the network as if they were local","C. Tunneling all network traffic through SSH","D. Syncing system clocks"],
+ c:["B"],ex:"NFS (Network File System) allows servers to share directories that clients mount over the network. /etc/exports defines shares. mount -t nfs server:/share /mnt or configure in /etc/fstab."},
+
+{m:"Module 7",t:"What is Samba used for?",
+ o:["A. Monitoring disk I/O","B. Sharing files and printers between Linux and Windows systems using SMB/CIFS protocol","C. Managing Linux user accounts","D. Configuring NFS shares"],
+ c:["B"],ex:"Samba implements the SMB/CIFS protocol, allowing Linux servers to act as Windows file/print servers. smb.conf configures shares. Windows clients can access them like network drives."},
+
+{m:"Module 7",t:"Which command captures and analyzes network traffic?",
+ o:["A. netstat","B. tcpdump","C. wireshark","D. Both B and C"],
+ c:["D"],ex:"tcpdump is the command-line packet capture tool: tcpdump -i eth0 port 80. Wireshark provides a GUI for packet analysis. Both read .pcap files. tcpdump -w file.pcap saves captures."},
+
+{m:"Module 7",t:"What is rsyslog?",
+ o:["A. A remote sync tool","B. A centralized system logging service that collects and forwards logs","C. A filesystem journal","D. A backup utility"],
+ c:["B"],ex:"rsyslog is the enhanced syslog daemon. It can accept logs from remote systems, filter, and forward them. /etc/rsyslog.conf configures rules. Essential for centralized logging in multi-server environments."},
+
+// ══ MODULE 8 — BOOT, STORAGE & ADVANCED (17) ════════════════════════════════
+{m:"Module 8",t:"What is the correct sequence of the Linux boot process?",
+ o:["A. BIOS → Kernel → Init → Bootloader","B. BIOS → Bootloader (GRUB) → Kernel → Init/systemd","C. Bootloader → BIOS → Kernel → Init","D. Init → Kernel → BIOS → Bootloader"],
+ c:["B"],ex:"Boot order: BIOS/UEFI (POST) → MBR/EFI partition → Bootloader (GRUB) loads the kernel → Kernel initializes hardware → Kernel starts init/systemd (PID 1) → Services start."},
+
+{m:"Module 8",t:"What does systemd use instead of SysV runlevels?",
+ o:["A. Run modes","B. Boot targets (e.g., multi-user.target, graphical.target)","C. Init levels","D. Service groups"],
+ c:["B"],ex:"systemd uses targets: poweroff.target(0), rescue.target(1), multi-user.target(3), graphical.target(5), reboot.target(6). systemctl isolate multi-user.target switches to it."},
+
+{m:"Module 8",t:"Which command analyzes and displays boot performance timing?",
+ o:["A. bootstat","B. systemd-analyze","C. journalctl -b","D. dmesg --time"],
+ c:["B"],ex:"systemd-analyze blame shows which services took longest to start. systemd-analyze plot > boot.svg creates a visual timeline. Useful for diagnosing slow boot times."},
+
+{m:"Module 8",t:"What is LVM (Logical Volume Manager)?",
+ o:["A. A disk partitioning tool that replaces fdisk","B. An abstraction layer enabling flexible, resizable storage volumes across physical disks","C. A RAID configuration tool","D. A filesystem type"],
+ c:["B"],ex:"LVM allows creating logical volumes that can span multiple disks, be resized online, and be snapshotted. PV (physical volume) → VG (volume group) → LV (logical volume) → filesystem."},
+
+{m:"Module 8",t:"What is the correct order of LVM creation steps?",
+ o:["A. vgcreate → pvcreate → lvcreate","B. lvcreate → vgcreate → pvcreate","C. pvcreate → vgcreate → lvcreate","D. mkfs → lvcreate → vgcreate"],
+ c:["C"],ex:"LVM creation: 1) pvcreate /dev/sdb (initialize physical volume) 2) vgcreate vg_name /dev/sdb (create volume group) 3) lvcreate -L 10G -n lv_name vg_name (create logical volume) 4) mkfs.ext4 on the LV."},
+
+{m:"Module 8",t:"How do you extend an LVM logical volume?",
+ o:["A. resize2fs /dev/vg/lv","B. lvextend -L +5G /dev/vg/lv then resize2fs /dev/vg/lv","C. vgextend /dev/vg/lv","D. fdisk /dev/vg/lv"],
+ c:["B"],ex:"Extend an LV: lvextend -L +5G /dev/vg/lv adds 5 GB to the LV. Then resize the filesystem: resize2fs /dev/vg/lv (ext4) or xfs_growfs /mount/point (XFS, online)."},
+
+{m:"Module 8",t:"Which command checks and repairs a filesystem?",
+ o:["A. fsck /dev/sda1","B. diskcheck /dev/sda1","C. repair /dev/sda1","D. e2fsck only for ext4"],
+ c:["A"],ex:"fsck (filesystem check) must be run on an unmounted filesystem. fsck -y /dev/sda1 auto-repairs. For XFS filesystems (common on RHEL), use xfs_repair /dev/sda1 instead."},
+
+{m:"Module 8",t:"What does the 'dd' command do?",
+ o:["A. Deletes duplicate files","B. Low-level copy of raw data, useful for disk imaging and backups","C. Displays disk usage","D. Creates disk partitions"],
+ c:["B"],ex:"dd copies data at the block level: dd if=/dev/sda of=/backup/sda.img bs=4M creates a full disk image. Also used for: wiping disks (if=/dev/zero), creating ISO images, testing I/O speed."},
+
+{m:"Module 8",t:"What is RAID and what does RAID 1 provide?",
+ o:["A. A filesystem type; better compression","B. Redundant Array of Independent Disks; RAID 1 mirrors data across two disks for redundancy","C. A partitioning scheme; faster writes","D. A backup solution; off-site copy"],
+ c:["B"],ex:"RAID 1 mirrors identical data to two (or more) drives simultaneously. If one drive fails, data is still available. Provides redundancy but not additional speed (unlike RAID 0 striping)."},
+
+{m:"Module 8",t:"What command shows partition information and available disk space on partitions?",
+ o:["A. lsblk","B. fdisk -l","C. parted -l","D. All of the above"],
+ c:["D"],ex:"lsblk shows block devices in a tree. fdisk -l shows detailed partition tables. parted -l shows partition layout with GPT support. df -h shows filesystem usage after mounting."},
+
+{m:"Module 8",t:"Which filesystem is the default on RHEL/CentOS 7+ and supports online growing?",
+ o:["A. ext4","B. NTFS","C. XFS","D. Btrfs"],
+ c:["C"],ex:"XFS became the default filesystem on RHEL/CentOS 7. It supports very large files, online growing (xfs_growfs), but NOT online shrinking. Use xfs_info to view XFS filesystem details."},
+
+{m:"Module 8",t:"What does 'mkswap /dev/sdb1' followed by 'swapon /dev/sdb1' do?",
+ o:["A. Creates a new ext4 partition","B. Initializes and activates a swap partition","C. Mounts the partition to /swap","D. Formats and copies boot data"],
+ c:["B"],ex:"mkswap initializes the partition as Linux swap space. swapon activates it immediately. Add to /etc/fstab with type 'swap' for persistence: /dev/sdb1 none swap sw 0 0."},
+
+{m:"Module 8",t:"What is the purpose of a SOS report?",
+ o:["A. Security audit output","B. A comprehensive system diagnostic report collected for troubleshooting/support","C. Service Operations Summary for management","D. A scheduled backup report"],
+ c:["B"],ex:"sosreport (or sos report) collects system configuration, logs, and diagnostic data into a compressed archive. Red Hat support often requests this for troubleshooting enterprise issues."},
+
+{m:"Module 8",t:"What does MariaDB relate to in a LAMP stack?",
+ o:["A. L — Linux OS layer","B. A — Apache web server","C. M — MySQL/MariaDB database","D. P — PHP scripting language"],
+ c:["C"],ex:"LAMP = Linux + Apache + MySQL/MariaDB + PHP/Python/Perl. MariaDB is a community fork of MySQL with full compatibility. mysql command connects to both MySQL and MariaDB."},
+
+{m:"Module 8",t:"What is the /etc/fstab file used for?",
+ o:["A. Listing installed packages","B. Defining filesystems to mount automatically at boot with their options","C. Configuring user quotas","D. Storing filesystem check history"],
+ c:["B"],ex:"/etc/fstab fields: device, mount point, fs type, options, dump, fsck pass. Using UUID= instead of /dev/sda1 is more reliable. mount -a mounts all fstab entries without rebooting."},
+
+{m:"Module 8",t:"Which command shows the current system runlevel / target?",
+ o:["A. runlevel","B. systemctl get-default","C: who -r","D. All of the above"],
+ c:["D"],ex:"On SysV: runlevel or who -r shows current/previous runlevel. On systemd: systemctl get-default shows the default target. systemctl list-units --type=target shows all active targets."},
+
+{m:"Module 8",t:"What is the purpose of Stratis storage management?",
+ o:["A. A new init system","B. An advanced local storage management solution providing pooled storage, thin provisioning, and snapshots","C. A network storage protocol","D. A container filesystem"],
+ c:["B"],ex:"Stratis is RHEL 8+'s new storage management layer, providing a simple CLI over device mapper. It supports storage pools, thin provisioning, and snapshots without requiring manual LVM/XFS setup."},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let cur=0, cCorrect=0, cWrong=0;
+const ans={}; // qid -> {sel, ok, skipped}
+
+function startQuiz(){
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('qview').classList.remove('hidden');
+  document.getElementById('bnav').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ(){
+  const q=Q[cur];
+  const total=Q.length;
+  document.getElementById('q-num').textContent=`Question ${cur+1} of ${total}`;
+  document.getElementById('q-mod').textContent=q.m;
+  document.getElementById('q-multi').classList.toggle('hidden',!q.multi);
+  document.getElementById('q-sim').classList.toggle('hidden',!q.sim);
+  document.getElementById('q-text').innerHTML=q.t.replace(/`([^`]+)`/g,'<code>$1</code>');
+  document.getElementById('q-mnote').textContent=q.multi?`⚠ Select ${q.c.length} correct answers`:'';
+  document.getElementById('q-mnote').classList.toggle('hidden',!q.multi);
+  document.getElementById('prog').style.width=`${((cur+1)/total)*100}%`;
+  document.getElementById('bind').textContent=`${cur+1} / ${total}`;
+
+  const opts=document.getElementById('q-opts');
+  const simArea=document.getElementById('q-sim-area');
+  const simIn=document.getElementById('sim-in');
+  opts.innerHTML='';
+  simIn.value=''; simIn.className='sim-in';
+
+  if(q.sim){
+    opts.classList.add('hidden');
+    simArea.classList.remove('hidden');
+    simIn.disabled=false;
+    simIn.oninput=()=>{ document.getElementById('btn-sub').disabled=simIn.value.trim()===''; };
+    simIn.onkeydown=e=>{ if(e.key==='Enter'&&simIn.value.trim()) submit(); };
+  } else {
+    opts.classList.remove('hidden');
+    simArea.classList.add('hidden');
+    const lets=['A','B','C','D','E'];
+    q.o.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';
+      b.dataset.l=lets[i];
+      b.innerHTML=`<span class="opt-ltr">${lets[i]}</span><span>${o.replace(/^[A-E]\.\s*/,'').replace(/`([^`]+)`/g,'<code>$1</code>')}</span>`;
+      b.onclick=()=>toggleOpt(b,q);
+      opts.appendChild(b);
+    });
+  }
+
+  const fb=document.getElementById('q-fb');
+  fb.className='fb';
+  document.getElementById('btn-sub').disabled=true;
+  document.getElementById('btn-sub').classList.remove('hidden');
+  document.getElementById('btn-nxt').classList.add('hidden');
+  document.getElementById('btn-skp').classList.remove('hidden');
+
+  const prev=ans[cur];
+  if(prev) showResult(q,prev.sel,false);
+}
+
+function toggleOpt(btn,q){
+  if(btn.disabled) return;
+  if(!q.multi){
+    document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+  } else {
+    btn.classList.toggle('sel');
+  }
+  document.getElementById('btn-sub').disabled=document.querySelectorAll('.opt.sel').length===0;
+}
+
+function submit(){
+  const q=Q[cur];
+  let sel=[];
+  if(q.sim){ sel=[document.getElementById('sim-in').value.trim().toLowerCase()]; }
+  else { document.querySelectorAll('.opt.sel').forEach(b=>sel.push(b.dataset.l)); }
+  if(!sel.length) return;
+  const ok=isCorrect(q,sel);
+  if(!ans[cur]){
+    if(ok) cCorrect++; else cWrong++;
+    ans[cur]={sel,ok};
+    updateH();
+  }
+  showResult(q,sel,true);
+}
+
+function isCorrect(q,sel){
+  if(q.sim) return q.c.map(c=>c.toLowerCase()).includes(sel[0]);
+  return sel.length===q.c.length && q.c.every(c=>sel.includes(c));
+}
+
+function showResult(q,sel,_anim){
+  const ok=isCorrect(q,sel);
+  if(!q.sim){
+    document.querySelectorAll('.opt').forEach(b=>{
+      b.disabled=true;
+      const l=b.dataset.l;
+      if(q.c.includes(l)) b.classList.add(sel.includes(l)?'ok':'hint');
+      else if(sel.includes(l)&&!q.c.includes(l)) b.classList.add('no');
+      b.classList.remove('sel');
+    });
+  } else {
+    const inp=document.getElementById('sim-in');
+    inp.disabled=true;
+    inp.classList.add(ok?'ok':'no');
+  }
+  const fb=document.getElementById('q-fb');
+  fb.className='fb show '+(ok?'ok':'no');
+  document.getElementById('fb-lbl').textContent=ok?'✓ CORRECT':'✗ INCORRECT';
+  let body= ok?'' : `<strong>Correct: ${q.c.join(', ')}</strong><br><br>`;
+  document.getElementById('fb-body').innerHTML=body+q.ex;
+  document.getElementById('btn-sub').classList.add('hidden');
+  document.getElementById('btn-skp').classList.add('hidden');
+  document.getElementById('btn-nxt').classList.remove('hidden');
+}
+
+function skip(){
+  if(!ans[cur]) ans[cur]={sel:[],ok:false,skipped:true};
+  next();
+}
+
+function next(){
+  if(cur<Q.length-1){ cur++; renderQ(); }
+  else showResults();
+}
+
+function prev(){
+  if(cur>0){ cur--; renderQ(); }
+}
+
+function updateH(){
+  document.getElementById('h-c').textContent=cCorrect;
+  document.getElementById('h-w').textContent=cWrong;
+  document.getElementById('h-r').textContent=Q.length-Object.keys(ans).length;
+}
+
+function showResults(){
+  document.getElementById('qview').classList.add('hidden');
+  document.getElementById('bnav').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+  const total=Q.length;
+  const skipped=Object.values(ans).filter(a=>a.skipped).length;
+  const pct=Math.round((cCorrect/total)*100);
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rpct').style.color=pct>=70?'var(--green)':'var(--red)';
+  document.getElementById('rc').textContent=cCorrect;
+  document.getElementById('rw').textContent=cWrong;
+  document.getElementById('rs').textContent=(total-Object.keys(ans).length)+skipped;
+  document.getElementById('rverdict').textContent=pct>=80?'🎉 Excellent! You Passed!':pct>=70?'✅ Passed — Good Work!':'📚 Keep Practicing';
+  document.getElementById('rsub').textContent=`You scored ${cCorrect} out of ${total} (${pct}%). A passing score is 70%.`;
+  const arc=document.getElementById('sarc');
+  const circ=2*Math.PI*88;
+  arc.style.strokeDasharray=circ;
+  arc.style.strokeDashoffset=circ*(1-pct/100);
+  arc.style.transition='stroke-dashoffset 1.5s ease';
+  arc.style.stroke=pct>=70?'var(--green)':'var(--red)';
+
+  // per-module breakdown
+  const mods={};
+  Q.forEach((q,i)=>{ if(!mods[q.m]) mods[q.m]={tot:0,ok:0}; mods[q.m].tot++; if(ans[i]&&ans[i].ok) mods[q.m].ok++; });
+  const bars=document.getElementById('mod-bars');
+  bars.innerHTML='';
+  Object.entries(mods).forEach(([mod,d])=>{
+    const p=d.tot>0?Math.round((d.ok/d.tot)*100):0;
+    const color=p>=80?'var(--green)':p>=60?'var(--yellow)':'var(--red)';
+    bars.innerHTML+=`<div class="mod-row"><div class="mn2">${mod.replace('Module ','M')}</div><div class="bar-bg"><div class="bar-fg" style="width:${p}%;background:${color}"></div></div><div class="bpct" style="color:${color}">${p}%</div></div>`;
+  });
+}
+
+function reset(){
+  cur=0; cCorrect=0; cWrong=0;
+  Object.keys(ans).forEach(k=>delete ans[k]);
+  updateH();
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('qview').classList.remove('hidden');
+  document.getElementById('bnav').classList.remove('hidden');
+  renderQ();
+}
+</script>
+</body>
